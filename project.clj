@@ -5,5 +5,7 @@
             :url "https://www.eclipse.org/legal/epl-2.0/"}
   :dependencies [[org.clojure/clojure "1.11.1"]
                  [clj-pdf "2.7.0"]
-                 [clojure.java-time "1.4.3"]]
+                 [clojure.java-time "1.4.3"]
+                 [org.clojure/java.jdbc "0.7.12"]
+                 [org.postgresql/postgresql "42.7.5"]]
   :repl-options {:init-ns clj-pdf-template.core})

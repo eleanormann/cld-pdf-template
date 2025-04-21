@@ -3,6 +3,7 @@
    [clj-pdf.core :as pdf]
    [clj-pdf-template.frontpage :as f]
    [clj-pdf-template.listing :as l]
+   [clj-pdf-template.events :as e]
    [java-time.api :as jt]))
 
 (defn release-date 
@@ -15,8 +16,8 @@
 (defn pdf-maker 
   "Makes a trifold pamphlet of confidential data in a specific format.
    Currently filename must include .pdf as it uses clj-pdf's injection prevention measures"
-  ([confidential-content]
-   (pdf-maker confidential-content (str (release-date "-") "-DRAFT.pdf")))
+  ([confidential-content] 
+   (pdf-maker confidential-content (str  (release-date "-") "-DRAFT.pdf")))
   ([confidential-content filename]
    (pdf/pdf 
     [{:size          :a4
@@ -29,4 +30,4 @@
       :bottom-margin 15}
      (f/front-page confidential-content) 
      [:pagebreak]
-     "hello"] filename)))
+     (l/listings-table (:notes confidential-content))] filename)))

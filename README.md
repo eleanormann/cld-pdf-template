@@ -1,10 +1,14 @@
 # clj-pdf-template
 
-A Clojure library designed to ... well, that part is up to you.
+A helper for creating a trifold duplex leaflet in pdf. It is not a generic app; it is created for a specific document layout. 
 
 ## Usage
 
-FIXME
+start a repl and run `(make-pdf map-of-confidential-info)` to create a file in the root directory and labelled "MMMM-YYYY-DRAFT.pdf"  (e.g. August-2025-DRAFT.pdf)
+
+map details to be specified ....
+
+
 
 ## License
 
