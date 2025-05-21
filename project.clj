@@ -7,5 +7,7 @@
                  [clj-pdf "2.7.0"]
                  [clojure.java-time "1.4.3"]
                  [org.clojure/java.jdbc "0.7.12"]
-                 [org.postgresql/postgresql "42.7.5"]]
+                 [org.postgresql/postgresql "42.7.5"]
+                 [migratus "1.6.4"]]
+  :main ^:skip-aot clj-pdf-template.core
   :repl-options {:init-ns clj-pdf-template.core})

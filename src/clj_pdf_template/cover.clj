@@ -19,7 +19,7 @@
      [:image
       {:width 90 :height 90 :align :center}
       (javax.imageio.ImageIO/read
-       (-> qr-img-filename io/resource io/file))]]]
+       (-> qr-img-filename io/file))]]]
    [[:cell {:size 10 :align :center :leading 10} txt]]])
 
 (defn title-section [title subtitle]
@@ -32,18 +32,18 @@
   [[:cell {:size 12 :rowspan 2}
     [:image
      {:width 90 :height 90 :align :center}
+     
      (javax.imageio.ImageIO/read
-      (-> logo-filename io/resource io/file))]]])
+      (-> logo-filename io/file))]]])
 
-;;TODO create this programatically
-(defn body-section [text]
+(defn body-section [{:keys [telephone national-helpline]}]
   [[:cell {:align :center :size 14} 
     (str "TELEPHONE SERVICE" "\n"
-         "01332 492 421" "\n"
+         telephone "\n"
          "8.00am to 10pm" "\n")
     [:spacer {:leading 10}]
     (str "NATIONAL HELPLINE" "\n"
-         "0800 9177 650")]])
+         national-helpline)]])
 
 ;;TODO need to fix some section heights
 (defn cover-cell [{:keys [logo-filename title subtitle body-text qr-code-filename qr-text]}]
@@ -58,6 +58,6 @@
       [:image
        {:width 90 :height 90 :align :center}
        (javax.imageio.ImageIO/read
-        (-> qr-code-filename io/resource io/file))]]]
+        (-> qr-code-filename io/file))]]]
     [[:cell {:size 10 :align :center :leading 10} qr-text]]
     [[:cell {:size 12 :align :center :leading 20} (version)]]]))

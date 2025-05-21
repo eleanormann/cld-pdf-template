@@ -13,9 +13,9 @@
 
 (def events-template
   (pdf/template
-   [[:chunk {:style :bold} (long-form-date $timestamp)]
-    (when-not (string/blank? $event_time)
-      (str " " $event_time "\n"))
+   [[:chunk {:style :bold} (long-form-date $event_date)]
+    (when-not (string/blank? $event_time_formatted)
+      (str " " $event_time_formatted "\n"))
     $event_title
     [:spacer]
     (when-not (string/blank? $secondary_title)

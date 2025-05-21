@@ -1,9 +1,9 @@
 (ns clj-pdf-template.core
   (:require
-   [clj-pdf.core :as pdf]
    [clj-pdf-template.frontpage :as f]
    [clj-pdf-template.listing :as l]
-   [clj-pdf-template.events :as e]
+   [clj-pdf.core :as pdf]
+   [clojure.edn :as edn]
    [java-time.api :as jt]))
 
 (defn release-date 
@@ -30,4 +30,11 @@
       :bottom-margin 15}
      (f/front-page confidential-content) 
      [:pagebreak]
-     (l/listings-table (:notes confidential-content))] filename)))
+     (l/listings-table (:groups confidential-content))] filename)))
+
+
+(defn -main 
+  [& args]
+  (pdf-maker (edn/read-string (slurp (first args)))
+             (or (second args) 
+                 "pdf-template-output.pdf")))

@@ -9,7 +9,7 @@
 
 
 (defn front-page
-  [{:keys [cover contacts notes]}] 
+  [{:keys [cover contacts]}] 
     [:table
      {:columns 5
       :align :center

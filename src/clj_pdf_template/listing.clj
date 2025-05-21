@@ -15,21 +15,23 @@
           ["Monday" "Tuesday" "Wednesday" "Thursday" "Friday" "Saturday" "Sunday"]))
 
 
-(defn listings-table [notes]
+(defn listings-table [{:keys [notes]}]
   (let [columns (partition-all 18 cells)]
     [:table
      {:columns 5 :leading 10 :border false
       :padding 1 :widths [31 3 31 3 31]}
-     [[:cell (concat [:table {:widths [28 62 10]}] (first columns))]
+     [[:cell (concat [:table {:widths [30 62 8]}] (first columns))]
       [:cell]
-      [:cell (concat [:table {:widths [28 62 10]}
+      [:cell (concat [:table {:widths [30 62 8]}
                       ;;should do this programmatically
                       [[:cell {:colspan 3 :align :center :style :bold} "Wednesday continued"]]]
                      (drop-last (second columns)))]
       [:cell]
       [:cell
-       (concat [:table {:widths [28 62 10]}]
+       (concat [:table {:widths [30 62 8]}]
                (conj (last columns) [[:cell {:colspan 3 :align :center :style :bold} "Saturday"]])
-               [[[:cell {:colspan 3 :rowspan 3} notes]]])]]]))
+               [[[:cell {:colspan 3 :rowspan 3 } 
+                  [:spacer]
+                  notes]]])]]]))
 
 
