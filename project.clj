@@ -8,6 +8,11 @@
                  [clojure.java-time "1.4.3"]
                  [org.clojure/java.jdbc "0.7.12"]
                  [org.postgresql/postgresql "42.7.5"]
-                 [migratus "1.6.4"]]
+                 [migratus "1.6.4"]
+                 [metosin/reitit "0.9.1"]
+                 [metosin/muuntaja "0.6.11"]
+                 [ring/ring-core "1.10.0"]
+                 [ring/ring-jetty-adapter "1.10.0"]
+]
   :main ^:skip-aot clj-pdf-template.core
   :repl-options {:init-ns clj-pdf-template.core})

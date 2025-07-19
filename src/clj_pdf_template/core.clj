@@ -1,40 +1,19 @@
 (ns clj-pdf-template.core
   (:require
-   [clj-pdf-template.frontpage :as f]
-   [clj-pdf-template.listing :as l]
-   [clj-pdf.core :as pdf]
+   [clj-pdf-template.pdf.pdf-maker :as pdf-maker]
    [clojure.edn :as edn]
-   [java-time.api :as jt]))
-
-(defn release-date 
-  "A rather hacky way to automatically determine release date, assuming it is not released more than a week in advance"
-  ([]
-   (release-date " "))
-  ([separator]
-   (jt/format (str "MMMM" separator "YYYY") (jt/plus (jt/local-date) (jt/weeks 1)))))
-
-(defn pdf-maker 
-  "Makes a trifold pamphlet of confidential data in a specific format.
-   Currently filename must include .pdf as it uses clj-pdf's injection prevention measures"
-  ([confidential-content] 
-   (pdf-maker confidential-content (str  (release-date "-") "-DRAFT.pdf")))
-  ([confidential-content filename]
-   (pdf/pdf 
-    [{:size          :a4
-      :orientation   :landscape
-      :font {:size 8}
-      :footer false
-      :left-margin 15
-      :right-margin 15
-      :top-margin -20
-      :bottom-margin 15}
-     (f/front-page confidential-content) 
-     [:pagebreak]
-     (l/listings-table (:groups confidential-content))] filename)))
+   [clj-pdf-template.server :as server])
+  (:gen-class))
 
 
-(defn -main 
-  [& args]
-  (pdf-maker (edn/read-string (slurp (first args)))
-             (or (second args) 
-                 "pdf-template-output.pdf")))
+;;TODO offer help if no edn filepath
+
+(defn -main [& args]
+  (case (first args)
+    "api" (server/start-server)
+    "pdf" (pdf-maker/generate-pdf (edn/read-string (slurp (second args)))
+                            (nth args 2 "pdf-template-output.pdf"))
+    (do
+      (println "Usage:")
+      (println "  lein run pdf \"path/to/confidential/content.edn\" \"path/to/save/output.pdf\"     ; generate pdf manually ")
+      (println "  lein run api      ; start API server"))))
