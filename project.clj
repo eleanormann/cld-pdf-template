@@ -20,5 +20,6 @@
                  [ring-cors "0.1.13"]
                  [ring/ring-devel "1.11.0"]
             ]
+  :profiles {:dev {:plugins [[lein-dotenv "RELEASE"]]}}
   :main ^:skip-aot clj-pdf-template.core
   :repl-options {:init-ns clj-pdf-template.core})

@@ -36,7 +36,7 @@
 
          meeting (if (empty? (vals ai-derived-json-map))
                    ai-derived-json-map
-                   (db/single-meeting-details db/db ai-derived-json-map))]
+                   (db/select-group db/db ai-derived-json-map))]
     {:status 200
      :headers {"Content-Type" "application/json"}
      :body (json/write-str meeting)}))
