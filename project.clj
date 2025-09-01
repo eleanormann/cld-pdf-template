@@ -13,6 +13,12 @@
                  [metosin/muuntaja "0.6.11"]
                  [ring/ring-core "1.10.0"]
                  [ring/ring-jetty-adapter "1.10.0"]
-]
+                 [org.clojure/tools.logging "1.2.4"]
+                 [ch.qos.logback/logback-classic "1.4.14"]
+                 [org.clojure/data.json "2.5.0"]
+                 [clj-http "3.12.3"]
+                 [ring-cors "0.1.13"]
+                 [ring/ring-devel "1.11.0"]
+            ]
   :main ^:skip-aot clj-pdf-template.core
   :repl-options {:init-ns clj-pdf-template.core})

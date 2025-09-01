@@ -2,10 +2,13 @@
   (:require
    [java-time.api :as jt]))
 
-(defn version
+
+(defn date->release-date 
   "Month and year of release, set to one week from now"
-  ([]
-   (version " "))
-  ([separator]
-   (jt/format (str "MMMM" separator "YYYY")
-              (jt/plus (jt/local-date) (jt/weeks 1)))))
+  [separator]
+  (jt/format (str "MMMM" separator "YYYY")
+              (jt/plus (jt/local-date) (jt/weeks 1))))
+
+(defn version []
+  (date->release-date " "))
+

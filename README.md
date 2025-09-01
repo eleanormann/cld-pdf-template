@@ -4,16 +4,18 @@ A helper for creating a trifold duplex leaflet in pdf. It is not a generic app; 
 
 ## Usage
 
-repl
-start a repl and run `(make-pdf map-of-confidential-info)` to create a file in the root directory and labelled "MMMM-YYYY-DRAFT.pdf"  (e.g. August-2025-DRAFT.pdf). 
+### Command line
+create the confidential info map in an edn file, then in the root directory, run the main via lein, specifying the location of the edn and chosing a filename and location for the pdf output, so that it isn't stored in the project and accidentally committed to the repo, e.g. `lein run pdf "/Users/username/my-confidential-content.edn" "/Users/username/output.pdf"` 
 
-or 
+### API
+start the server with `lein run api`
 
-command line
-create the confidential info map in an edn file, then in the root directory, run the main via lein, specifying the location of the edn and chosing a filename and location for the pdf output, so that it isn't stored in the project and accidentally committed to the repo, e.g. `lein run "/Users/username/my-confidential-content.edn" "/Users/username/output.pdf"` 
+curl -X POST http://localhost:3001/api/pdf \
+  -H "Content-Type: application/edn" \
+  --data-binary @confidential-content.edn \
+  --output test.pdf
 
-params
-
+Confidential Content (TBC)
 
 ## License
 

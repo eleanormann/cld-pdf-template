@@ -15,4 +15,5 @@ pom.xml.asc
 .calva
 *.pdf
 config.edn
+.env
 
