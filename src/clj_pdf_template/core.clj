@@ -1,8 +1,8 @@
 (ns clj-pdf-template.core
   (:require
+   [clj-pdf-template.api.server :as server]
    [clj-pdf-template.pdf.pdf-maker :as pdf-maker]
-   [clojure.edn :as edn]
-   [clj-pdf-template.server :as server])
+   [clojure.edn :as edn])
   (:gen-class))
 
 
