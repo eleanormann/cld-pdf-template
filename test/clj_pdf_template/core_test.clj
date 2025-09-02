@@ -9,7 +9,7 @@
                                                         "/Users/eleanormann/Documents/WTF/confidential-content.edn"))
                                       "/Users/eleanormann/Documents/WTF/pdf-maker-output.pdf")))))
 
-(deftest ^:integration test-make-pdf-with-output-stream
+(deftest ^:pdf test-make-pdf-with-output-stream
   (testing "create pdf with filename"
     (is (bytes? (pdf-maker/generate-pdf-bytes
                (edn/read-string (slurp

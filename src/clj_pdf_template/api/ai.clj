@@ -2,20 +2,19 @@
   (:require
    [clj-http.client :as client]
    [clojure.data.json :as json]
-   [clojure.pprint :refer [pprint]]
    [clj-pdf-template.pdf.db :as db]))
 
 ;;externalise this
 (defn groq-request [user-input]
   {:url "https://api.groq.com/openai/v1/chat/completions"
-   :api-key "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"
+   :api-key (System/getenv "GROQ_API_KEY")
    :body {"model" "llama-3.3-70b-versatile",
           "messages" [{"role" "user",
                        "content" (str "Can you extract some json values for my map of \"meeting_time\" ,\"meeting_day\", \"location_name\"? Here's an example from the string \"Sawmills village hall, sawmills, Thursday evening meeting at 6-7\" {\"meeting_day\": \"Thursday\", \"meeting_time\": \"6.00-7.00pm\", \"location_name\": \"SAWMILLS\"}."
                                       "Please only include the json map in your response"
                                       "location_name is a town or village name. If you think it might be a misspelling of one of these towns, please correct it [DERBY, ASHBOURNE, BURTON, BELPER, ASHBY-DE-LA-ZOUCH]"
                                       "Time formating: Only provide a meeting_time value if there is enough input info to create the string HH.mm-HH.mm[am|pm]. do not guess the time, but if am pm is not included
-                                       infer am if between 9 and 11 inclusive, otherwise pm. A single time is not sufficient information to infer meeting_time so meeting_time should be null, e.g. \"sawmills at 7\" would be  {\"location_name\" : \"SAWMILLS\", \"meeting_time\" : null} . Input: " 
+                                       infer am if between 9 and 11 inclusive, otherwise pm. Do not assume that a meeting is one hour long. A single number should not be used to infer meeting_time so meeting_time should be null, e.g. \"sawmills at 7\" would be  {\"location_name\" : \"SAWMILLS\", \"meeting_time\" : null} . Input: " 
                                       user-input)}]}})
 
 (defn extract-ai-message [ai-response]
