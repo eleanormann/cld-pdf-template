@@ -13,7 +13,6 @@
 (deftest single-meeting-details-test
   (let [groups (db/select-group db-test {"meeting_day" "Friday"
                                            "meeting_time" "7.30-9.00pm"
-                
-                                           "location_name" "SAWMILLS"})]
+                                           "location_name" "MATLOCK"})]
     (is (= 1 (count groups)))
-    (is (= "SAWMILLS" (-> groups first :location_name)))))
+    (is (= "MATLOCK" (-> groups first :location_name)))))

@@ -1,0 +1,13 @@
+{:frontpage
+ {:cover
+  {:title "GOTH CROCHET GROUPS\nWHERE TO FIND"
+   :subtitle "Listing of all Goth Crochet groups in Derbyshire Intergroup (day order)"
+   :logo-filename "test/resources/test-logo.png"
+   :qr-code-filename  "test/resources/CD8HyE.png"
+   :qr-text "Scan to access the AA meeting finder online"
+   ;;TODO this breaks the pattern which is well hacky
+   :body-text {:telephone "fake number"
+               :national-helpline "another fake number"}}
+  :contacts {:header-text "Store your crochet buddy deets here"}
+  :events {}}
+ :listing {:notes "Not sure what to put here tbh"}}

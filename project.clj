@@ -22,8 +22,8 @@
             ]
   :profiles {:dev {:plugins [[lein-dotenv "RELEASE"]]}
              :test {:test-selectors {:default (complement :integration)
+                                     :integration :integration
                                      :api :api
-                                     :pdf :pdf
-                                     :integration #(or (:pdf %) (:api %))}}}
+                                     :pdf :pdf}}}
   :main ^:skip-aot clj-pdf-template.core
   :repl-options {:init-ns clj-pdf-template.core})

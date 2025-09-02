@@ -13,7 +13,7 @@
                        "content" (str "Can you extract some json values for my map of \"meeting_time\" ,\"meeting_day\", \"location_name\"? Here's an example from the string \"Sawmills village hall, sawmills, Thursday evening meeting at 6-7\" {\"meeting_day\": \"Thursday\", \"meeting_time\": \"6.00-7.00pm\", \"location_name\": \"SAWMILLS\"}."
                                       "Please only include the json map in your response"
                                       "location_name is a town or village name. If you think it might be a misspelling of one of these towns, please correct it [DERBY, ASHBOURNE, BURTON, BELPER, ASHBY-DE-LA-ZOUCH]"
-                                      "Time formating: Only provide a meeting_time value if there is enough input info to create the string HH.mm-HH.mm[am|pm]. do not guess the time, but if am pm is not included
+                                      "meeting_time: create the string HH.mm-HH.mm[am|pm] Return null if no end time is supplied, e.g. 12-1 would be 12.00-1.00pm, but 12 would be null. do not guess the time, but if am pm is not included
                                        infer am if between 9 and 11 inclusive, otherwise pm. Do not assume that a meeting is one hour long. A single number should not be used to infer meeting_time so meeting_time should be null, e.g. \"sawmills at 7\" would be  {\"location_name\" : \"SAWMILLS\", \"meeting_time\" : null} . Input: " 
                                       user-input)}]}})
 

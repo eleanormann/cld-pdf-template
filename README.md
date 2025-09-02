@@ -17,6 +17,11 @@ curl -X POST http://localhost:3001/api/pdf \
 
 Confidential Content (TBC)
 
+
+## Development
+Requires postgres db. Note that unit tests also use db, could be tagged with `^:integration`.  
+Migrations are available in `resources/migrations` which could be used to set up first time. See `migratus` documentation and run in repl.
+
 ## License
 
 Copyright © 2025 FIXME
