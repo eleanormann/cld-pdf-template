@@ -18,8 +18,7 @@
                  [org.clojure/data.json "2.5.0"]
                  [clj-http "3.12.3"]
                  [ring-cors "0.1.13"]
-                 [ring/ring-devel "1.11.0"]
-            ]
+                 [ring/ring-devel "1.11.0"]]
   :profiles {:dev {:plugins [[lein-dotenv "RELEASE"]]}
              :test {:test-selectors {:default (complement :integration)
                                      :integration :integration
