@@ -1,6 +1,5 @@
 (ns clj-pdf-template.api.api
   (:require
-   [clj-pdf-template.api.ai :as ai]
    [clj-pdf-template.pdf.pdf-maker :as pdf]
    [clj-pdf-template.utils :as utils]
    [clojure.edn :as edn]
@@ -38,9 +37,7 @@
        (ring/router
         [["/api/pdf"
           {:post {:handler generate-pdf-handler}
-           :get {:handler predefined-pdf-request-handler}}]
-         ["/api/ai"
-          {:post {:handler ai/ai-handler}}]]
+           :get {:handler predefined-pdf-request-handler}}]]
         {:data {:muuntaja muuntaja-instance
                 :middleware [muuntaja/format-middleware]}})
        (ring/create-default-handler)
