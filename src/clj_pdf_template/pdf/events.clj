@@ -28,12 +28,12 @@
 (def all-events
   (apply concat (events-template (db/event-details db/db))))
 
-(def events-cell
+(defn events-cell [{:keys [email]}]
   [:table {:leading 15 :right-margin 10}
    [[:cell {:align :center}
      [:paragraph {:style :bold :size 14} "Forthcoming Events"]
      [:spacer {:leading 15}]]]
    [(into [:cell {:align :left :size 12 :rowspan 4}] all-events)]
    [[:cell {:align :left :size 11}]]
-   [[:cell {:align :left :size 11 :right-margin 10} "If there are any errors or omissions, please contact regionrep.derbyshire@aamail.org\n"]]])
+   [[:cell {:align :left :size 11 :right-margin 10} (str "If there are any errors or omissions, please contact " email "\n")]]])
 

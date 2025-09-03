@@ -30,8 +30,8 @@
      :orientation   :landscape
      :font {:size 8}
      :footer false
-     :left-margin 15
-     :right-margin 15
+     :left-margin 35
+     :right-margin 35
      :top-margin -20
      :bottom-margin 15}
     (frontpage/front-page (:frontpage confidential-content))

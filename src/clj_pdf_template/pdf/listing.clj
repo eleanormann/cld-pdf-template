@@ -19,7 +19,7 @@
   (let [columns (partition-all 18 cells)]
     [:table
      {:columns 5 :leading 10 :border false
-      :padding 1 :widths [31 3 31 3 31]}
+      :padding 1 :widths [31 3 32 5 29]}
      [[:cell (concat [:table {:widths [30 62 8]}] (first columns))]
       [:cell]
       [:cell (concat [:table {:widths [30 62 8]}
