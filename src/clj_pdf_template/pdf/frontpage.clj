@@ -15,7 +15,7 @@
      {:columns 5
       :align :center
       :border false
-      :widths [29 3 31 7 30]}
+      :widths [30 4 31 7 30]}
      [(events/events-cell events)
       [:cell]
       (contacts/contacts-cell contacts)

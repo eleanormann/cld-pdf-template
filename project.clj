@@ -6,7 +6,7 @@
   :dependencies [[org.clojure/clojure "1.11.1"]
                  [clj-pdf "2.7.0"]
                  [clojure.java-time "1.4.3"]
-                 [org.clojure/java.jdbc "0.7.12"]
+                 [org.clojure/java.jdbc "0.7.12"] ;;TODO remove
                  [org.postgresql/postgresql "42.7.5"]
                  [migratus "1.6.4"]
                  [metosin/reitit "0.9.1"]
@@ -18,7 +18,15 @@
                  [org.clojure/data.json "2.5.0"]
                  [clj-http "3.12.3"]
                  [ring-cors "0.1.13"]
-                 [ring/ring-devel "1.11.0"]]
+                 [ring/ring-devel "1.11.0"]
+                 [hikari-cp "3.3.0"]
+                 [com.github.seancorfield/next.jdbc "1.3.1048"]
+                 [com.h2database/h2 "2.2.224"]
+                 [mount/mount "0.1.16"]
+                 [com.google.zxing/core "3.5.1"]
+                 [com.google.zxing/javase "3.5.1"]
+                 ]
+  
   :profiles {:dev {:plugins [[lein-dotenv "RELEASE"]]}
              :test {:test-selectors {:default (complement :integration)
                                      :integration :integration
