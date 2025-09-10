@@ -16,4 +16,5 @@ pom.xml.asc
 *.pdf
 config.edn
 .env
+.DS_Store
 

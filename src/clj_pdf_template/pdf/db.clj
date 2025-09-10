@@ -4,7 +4,7 @@
 (def db
   {:dbtype "postgresql"
    ;;extract these for deployment
-   :dbname "wtf"
+   :dbname (System/getenv "DB_NAME")
    :host "localhost"
    :user (System/getenv "DB_USER")
    :password (System/getenv "DB_PASSWORD")})

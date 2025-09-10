@@ -3,7 +3,8 @@
    [clojure.java.io :as io]
    [clojure.spec.alpha :as s]
    [clojure.tools.logging :as log]
-   [java-time.api :as jt]))
+   [java-time.api :as jt]
+   [clj-pdf-template.pdf.qr :as qr]))
 
 ;;TODO tighten these specs up
 (s/def ::logo-filename string?)
@@ -55,7 +56,7 @@
 
 
 
-(defn cover-cell [{:keys [logo-filename title subtitle body-text qr-code-filename qr-text] :as cover}]
+(defn cover-cell [{:keys [logo-filename title subtitle body-text qr-url qr-text] :as cover}]
   (log/info "Creating cover with:" cover)
   (into
    [:table
@@ -66,6 +67,6 @@
    [[[:cell
       [:image
        {:width 90 :height 90 :align :center}
-       (load-image qr-code-filename)]]]
+       (qr/generate-qr qr-url 300)]]]
     [[:cell {:size 10 :align :center :leading 10} qr-text]]
     [[:cell {:size 12 :align :center :leading 20} (version)]]]))
