@@ -3,7 +3,7 @@
   {:title "GOTH CROCHET GROUPS\nWHERE TO FIND"
    :subtitle "Listing of all Goth Crochet groups in Derbyshire Intergroup (day order)"
    :logo-filename "test/resources/test-logo.png"
-   :qr-code-filename  "test/resources/CD8HyE.png"
+   :qr-url  "https://www.cillacrochets.com/crochet-resources/crochet-communities-and-where-to-find-them"
    :qr-text "Scan to access the Crochet group finder online"
    ;;TODO this breaks the pattern which is well hacky
    :body-text {:telephone "fake number"
