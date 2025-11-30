@@ -24,7 +24,7 @@
    Output is either a filename or an output stream
    Currently filename must include .pdf as it uses clj-pdf's injection prevention measures"
   [confidential-content output]
-  (log/info "Creating" output "with" confidential-content)
+  (log/info "Creating" output)
   (pdf/pdf
    [{:size          :a4
      :orientation   :landscape
