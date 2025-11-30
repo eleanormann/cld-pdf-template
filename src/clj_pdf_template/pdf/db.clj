@@ -14,7 +14,7 @@
   (group-by :meeting_day (jdbc/query db ["SELECT * FROM group_details WHERE deleted = FALSE ORDER BY location_name"])))
 
 (defn event-details [db]
-  (jdbc/query db ["SELECT * FROM events WHERE deleted = FALSE AND now() < event_date ORDER BY id"]))
+  (jdbc/query db ["SELECT * FROM events WHERE deleted = FALSE AND now() < event_date ORDER BY event_date LIMIT 4" ]))
 
 (defn select-group
   [db {:strs [meeting_day meeting_time location_name]}]
