@@ -39,7 +39,7 @@
             (if floating-saturday-header?
               (conj (last columns) (-> columns second last))
               (last columns))
-            [[[:cell {:colspan 3 :rowspan 3}
+            [[[:cell {:colspan 3 :rowspan 4}
                [:spacer]
                notes]]])]])
 
