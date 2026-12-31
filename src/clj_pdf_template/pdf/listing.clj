@@ -7,7 +7,7 @@
   (pdf/template
    [[:cell [:chunk {:style :bold} $location_name] "\n" $meeting_time]
     [:cell (if (string/blank? $group_name) $address (str $group_name ", " $address))]
-    [:cell $codes]]))
+    [:cell $codes [:chunk {:style :bold} $xmas_open]]])) ;;could just add this to code instead of db since its 
 
 
 (comment 
@@ -15,7 +15,7 @@
    but it seems robust to a single listing change now")
 
 (def columns
-  (partition-all 18 (mapcat #(into [[[:cell {:colspan 3 :align :center :style :bold :valign :middle} %]]]
+  (partition-all 17 (mapcat #(into [[[:cell {:colspan 3 :align :center :style :bold :valign :middle} %]]]
                   (cell-template (get (db/group-details db/db) %)))
            ["Monday" "Tuesday" "Wednesday" "Thursday" "Friday" "Saturday" "Sunday"])))
 
@@ -35,13 +35,18 @@
                     (second columns)))]
    [:cell]
    [:cell
-    (concat [:table {:widths [30 62 8]}]
+    (concat [:table {:widths [30 62 8]}
+             #_[[:cell {:colspan 3 :align :center :valign :middle
+                      :style :bold} "Saturday continued"]]]
             (if floating-saturday-header?
               (conj (last columns) (-> columns second last))
               (last columns))
             [[[:cell {:colspan 3 :rowspan 4}
                [:spacer]
-               notes]]])]])
+               notes
+               [:spacer]
+               [:chunk {:style :bold} "* Meeting will go ahead as normal on Christmas Day"]]
+              ]])]])
 
 (defn listing-table [{:keys [notes]}]
     [:table

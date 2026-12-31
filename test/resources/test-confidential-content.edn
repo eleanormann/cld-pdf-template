@@ -6,7 +6,7 @@
    :qr-url  "https://www.cillacrochets.com/crochet-resources/crochet-communities-and-where-to-find-them"
    :qr-text "Scan to access the Crochet group finder online"
    ;;TODO this breaks the pattern which is well hacky
-   :body-text {:telephone "fake number"
+   :body-text {:telephone "0666 666 666"
                :national-helpline "another fake number"}}
   :contacts {:header-text "Store your crochet buddy deets here"}
   :events {:email "gothcrochet@gmail.com"}}
